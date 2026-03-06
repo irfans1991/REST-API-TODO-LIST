@@ -1,0 +1,2 @@
+{"level":"info","message":{"duration":"41ms","method":"GET","requestId":"987aa1b6-da84-4fff-8cac-58e8325e05b3","status":200,"url":"/api/todo"},"timestamp":"2026-03-06T03:02:26.634Z"}
+{"level":"info","message":{"duration":"59ms","method":"GET","requestId":"ea75ee6e-aa0f-4742-850b-d8b66f101b5a","status":200,"url":"/api/user/search?username=admin"},"timestamp":"2026-03-06T03:13:58.758Z"}
