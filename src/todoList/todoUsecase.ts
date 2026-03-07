@@ -1,29 +1,35 @@
-import { Request, Response } from "express";
-import * as repo from "./todoRepo";
-import { success, error } from "../lib/httpResponse2";
+import { TodoUsecase, TodoRepositories } from "../domain/todo.interfaces";
+import { ITodo } from "../models/todoModel";
 
-export const createTodo = async (req: Request, res: Response) => {
-  try {
-    const todo = await repo.createTodo(req.body);
-    return success(res, todo);
-  } catch (err) {
-    return error(res);
-  }
-};
+export class TodoUsecaseImpl implements TodoUsecase {
 
-export const getTodos = async (req: Request, res: Response) => {
-  try {
-    const { userId } = req.params;
+  constructor(private repo: TodoRepositories) {}
 
-    if (!userId) {
-      return error(res, "userId required", 400);
+  async createTodo(payload: Partial<ITodo>): Promise<ITodo> {
+
+    if (!payload.title) {
+      throw new Error("title required");
     }
 
-    const todos = await repo.getTodos(userId);
-
-    return success(res, todos);
-
-  } catch (err) {
-    return error(res);
+    return this.repo.createTodo(payload);
   }
-};
+
+  async getTodos(userId: string): Promise<ITodo[]> {
+
+    if (!userId) {
+      throw new Error("userId required");
+    }
+
+    return this.repo.getTodos(userId);
+  }
+
+  async searchTodo(title: string): Promise<ITodo[]> {
+
+    if (!title) {
+      throw new Error("title required");
+    }
+
+    return this.repo.searchTittleTodo(title);
+  }
+
+}

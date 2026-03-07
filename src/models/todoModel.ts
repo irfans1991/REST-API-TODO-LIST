@@ -1,18 +1,28 @@
-import mongoose from "mongoose";
+import mongoose, { Schema, Types, Document } from "mongoose";
 
-const todoSchema = new mongoose.Schema(
+export interface ITodo extends Document {
+  title: string;
+  completed: boolean;
+  userId: Types.ObjectId;
+}
+
+const todoSchema = new Schema<ITodo>(
   {
-    title: String,
+    title: {
+      type: String,
+      required: true
+    },
     completed: {
       type: Boolean,
       default: false
     },
     userId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User"
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true
     }
   },
   { timestamps: true }
 );
 
-export const Todo = mongoose.model("Todo", todoSchema);
+export const TodoModel = mongoose.model<ITodo>("Todo", todoSchema);

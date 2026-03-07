@@ -5,6 +5,6 @@ import todoRoutes from "../routes/todoRoutes";
 const router = Router();
 
 router.use("/user", userRoutes);
-router.use("/todo", todoRoutes);
+router.use("/todos", todoRoutes);
 
 export default router;

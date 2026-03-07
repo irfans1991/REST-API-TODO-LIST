@@ -1,6 +1,11 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
+export interface Users extends Document {
+  username: string,
+  password: string
+}
+
+const userSchema = new mongoose.Schema<Users>({
   username: {
     type: String,
     unique: true
@@ -8,4 +13,4 @@ const userSchema = new mongoose.Schema({
   password: String
 });
 
-export const User = mongoose.model("User", userSchema);
+export const UserModel = mongoose.model<Users>("User", userSchema);
